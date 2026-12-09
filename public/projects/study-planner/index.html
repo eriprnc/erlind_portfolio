@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="el">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Study Planner</title><link rel="stylesheet" href="../demos.css"><script defer src="app.js"></script></head>
+<body><main>
+<header><h1>Study Planner</h1><p class="muted">Οργάνωσε τις εργασίες και τις προθεσμίες σου ανά μάθημα.</p></header>
+<section class="panel"><h2>Νέα εργασία</h2>
+<form id="add" class="row">
+<label>Εργασία<input name="title" required maxlength="100"></label>
+<label>Μάθημα<input name="subject" required maxlength="60"></label>
+<label>Προθεσμία<input name="due" type="date" required></label>
+<button id="save">Προσθήκη</button><button type="button" class="secondary" id="cancel" hidden>Ακύρωση</button>
+</form>
+<p id="message" role="status"></p>
+</section>
+<section class="panel"><div class="row"><h2>Εργασίες</h2><label>Προβολή<select id="filter"><option value="all">Όλες</option><option value="open">Εκκρεμείς</option><option value="done">Ολοκληρωμένες</option></select></label></div>
+<p class="muted" id="progress" aria-live="polite"></p><div id="tasks"></div></section>
+</main></body></html>
