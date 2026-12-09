@@ -19,13 +19,11 @@ const copy = {
     aboutText2: "I’m looking for an internship where I can learn from other developers, contribute to a team and get better by working on real projects.",
     workTag: "02 / SELECTED WORK",
     workTitle: "A few ideas I’m practising with.",
-    workNote: "Practice concepts · Work in progress",
-    viewProject: "View concept",
+    workNote: "Personal projects",
+    viewProject: "Live demo",
     projects: [
-      ["01", "Atmos", "Weather experience", "A weather dashboard concept focused on clarity, useful forecasts and a calm interface.", "UI DESIGN · API CONCEPT"],
-      ["02", "Forma", "Real estate platform", "A property discovery experience with considered filtering and an editorial-style listing layout.", "RESPONSIVE WEB · UX"],
-      ["03", "Mono Market", "E-commerce concept", "A clean storefront concept exploring product discovery, product details and cart interactions.", "FRONTEND · INTERACTION"],
-      ["04", "Focusboard", "Task management", "A lightweight productivity dashboard concept for organising tasks and keeping priorities visible.", "JAVASCRIPT · UI"]
+      ["01", "Atmos", "Weather forecast", "Search for a city and check current conditions and the seven-day forecast.", "JAVASCRIPT · OPEN-METEO"],
+      ["02", "Study Planner", "Study organiser", "Organise assignments by subject and deadline, track progress and save tasks in your browser.", "JAVASCRIPT · LOCAL STORAGE"]
     ],
     skillsTag: "03 / TOOLKIT", skillsTitle: "What I’m learning and using.",
     skillsNote: "My current skills. I’m still learning, and this list will grow with experience.",
@@ -35,7 +33,7 @@ const copy = {
     email: "erlindhysa8@gmail.com", emailLabel: "EMAIL ME",
     footer: "DESIGNED & BUILT BY ERLIND", top: "BACK TO TOP",
     badge: "OPEN TO INTERNSHIP",
-    concept: "PRACTICE CONCEPT",
+    demo: "LIVE DEMO",
     menu: "Open menu"
   },
   el: {
@@ -53,13 +51,11 @@ const copy = {
     aboutText2: "Αναζητώ θέση πρακτικής άσκησης, ώστε να μάθω δίπλα σε άλλους developers, να συμμετέχω σε μια ομάδα και να αποκτήσω εμπειρία σε πραγματικά projects.",
     workTag: "02 / ΕΠΙΛΕΓΜΕΝΑ PROJECTS",
     workTitle: "Μερικές ιδέες που εξασκώ.",
-    workNote: "Concept projects · Προσωπικές δημιουργίες",
-    viewProject: "Δες το concept",
+    workNote: "Προσωπικές δημιουργίες",
+    viewProject: "Δες το demo",
     projects: [
-      ["01", "Atmos", "Εμπειρία πρόγνωσης καιρού", "Concept dashboard καιρού με έμφαση στην καθαρή πληροφόρηση, τις χρήσιμες προβλέψεις και το ήρεμο interface.", "UI DESIGN · API CONCEPT"],
-      ["02", "Forma", "Πλατφόρμα ακινήτων", "Concept αναζήτησης ακινήτων με φίλτρα και προσεγμένη παρουσίαση καταχωρίσεων.", "RESPONSIVE WEB · UX"],
-      ["03", "Mono Market", "E-commerce concept", "Ένα καθαρό ηλεκτρονικό κατάστημα με έμφαση στην ανακάλυψη προϊόντων και στο καλάθι αγορών.", "FRONTEND · INTERACTION"],
-      ["04", "Focusboard", "Διαχείριση εργασιών", "Ένα ελαφρύ productivity dashboard για οργάνωση εργασιών και προτεραιοτήτων.", "JAVASCRIPT · UI"]
+      ["01", "Atmos", "Πρόγνωση καιρού", "Αναζήτησε μια πόλη και δες τις τρέχουσες συνθήκες και την πρόγνωση επτά ημερών.", "JAVASCRIPT · OPEN-METEO"],
+      ["02", "Study Planner", "Οργάνωση μελέτης", "Οργάνωσε τις εργασίες σου ανά μάθημα και προθεσμία και αποθήκευσέ τες στον browser.", "JAVASCRIPT · LOCAL STORAGE"]
     ],
     skillsTag: "03 / ΕΡΓΑΛΕΙΟΘΗΚΗ", skillsTitle: "Τα εργαλεία με τα οποία δημιουργώ.",
     skillsNote: "Οι γνώσεις μου αυτή την περίοδο. Η λίστα θα μεγαλώνει μαζί με την εμπειρία μου.",
@@ -69,19 +65,20 @@ const copy = {
     email: "erlindhysa8@gmail.com", emailLabel: "ΣΤΕΙΛΕ ΜΟΥ EMAIL",
     footer: "ΣΧΕΔΙΑΣΜΟΣ & ΥΛΟΠΟΙΗΣΗ: ERLIND", top: "ΕΠΙΣΤΡΟΦΗ ΠΑΝΩ",
     badge: "ΑΝΑΖΗΤΩ ΠΡΑΚΤΙΚΗ",
-    concept: "ΠΡΟΣΩΠΙΚΟ CONCEPT",
+    demo: "ΖΩΝΤΑΝΟ DEMO",
     menu: "Άνοιγμα μενού"
   }
 };
 
-const visuals = ["weather", "estate", "shop", "tasks"];
+const projectDemos = [
+  { visual: "weather", path: "projects/atmos/index.html" },
+  { visual: "tasks", path: "projects/study-planner/index.html" },
+];
 
 function ProjectArt({ type, number }) {
   return <div className={`project-art art-${type}`}>
-    <div className="art-top"><span>ERLIND® / LAB</span><span>{number} — 04</span></div>
+    <div className="art-top"><span>ERLIND® / LAB</span><span>{number} — {projectDemos.length}</span></div>
     {type === "weather" && <div className="weather-ui"><div className="sun"></div><span className="temp">24°</span><span className="weather-label">PARTLY CLOUDY</span><div className="weather-bars"><i/><i/><i/><i/><i/></div></div>}
-    {type === "estate" && <div className="estate-ui"><div className="estate-photo"></div><div className="estate-lines"><i/><i/><i/></div><b>FIND YOUR<br/>NEXT PLACE.</b></div>}
-    {type === "shop" && <div className="shop-ui"><div className="shop-circle">M</div><b>LESS,<br/>BUT BETTER.</b><div className="shop-product"></div></div>}
     {type === "tasks" && <div className="tasks-ui"><span>YOUR SPACE</span><b>Make room<br/>for focus.</b><div className="task-card"><i/> Plan the week <small>DONE</small></div><div className="task-card"><i/> Build something <small>IN PROGRESS</small></div></div>}
     <div className="art-index">0{number}</div>
   </div>;
@@ -150,11 +147,11 @@ function App() {
       <div className="section-heading reveal"><h2>{t.workTitle}</h2><p>{t.workNote}</p></div>
       <div className="projects-grid">
         {t.projects.map((p,i)=><article className={`project-card reveal project-${i+1}`} key={p[1]}>
-          <div className="project-image"><ProjectArt type={visuals[i]} number={i+1}/><span className="project-type">{t.concept}</span></div>
-          <div className="project-meta"><span>{p[0]} / 04</span><span>{p[4]}</span></div>
-          <div className="project-title"><div><h3>{p[1]}</h3><span>{p[2]}</span></div><span className="project-arrow"><ArrowUpRight size={20}/></span></div>
+          <div className="project-image"><ProjectArt type={projectDemos[i].visual} number={i+1}/><span className="project-type">{t.demo}</span></div>
+          <div className="project-meta"><span>{p[0]} / {String(projectDemos.length).padStart(2, "0")}</span><span>{p[4]}</span></div>
+          <div className="project-title"><div><h3>{p[1]}</h3><span>{p[2]}</span></div><span className="project-arrow" aria-hidden="true"><ArrowUpRight size={20}/></span></div>
           <p className="project-description">{p[3]}</p>
-          <div className="project-disclaimer">PERSONAL PRACTICE CONCEPT</div>
+          <a className="project-disclaimer" href={import.meta.env.BASE_URL + projectDemos[i].path} aria-label={t.viewProject + " · " + p[1]}>{t.viewProject}</a>
         </article>)}
       </div>
     </section>
