@@ -1,0 +1,25 @@
+.project-card .project-demo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 46px;
+  padding: 0.6rem 1rem;
+  margin-top: 0.8rem;
+  align-self: flex-start;
+  border: 1px solid currentColor;
+  border-radius: 0.65rem;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.project-card .project-demo-link:hover {
+  text-decoration: underline;
+}
+
+.project-card .project-demo-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
